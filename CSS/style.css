@@ -3,7 +3,7 @@
 | AUTHOR: TecnoProjects Security                   |
 | PROJECT: Ascend AI Landing Page                  |
 | VERSION: 2.0.0                                   |
-| LAST UPDATE: 18/OCT/2026                         |
+| LAST UPDATE: 26/DIC/2026                         |
 |++++++++++++++++++++++++++++++++++++++++++++++++++|
 */
 
@@ -241,10 +241,32 @@ nav .btn {
     color: #fff
 }
 
+.language-picker { position: relative; }
+.language-toggle {
+    display: inline-flex; align-items: center; gap: 8px; padding: 9px 11px;
+    border: 1px solid var(--line-2); border-radius: 999px; background: var(--ink-2);
+    color: var(--fg); font: 600 13px var(--f-body); cursor: pointer;
+}
+.language-toggle:hover, .language-toggle:focus-visible { border-color: var(--cyan); outline: none; }
+.language-menu {
+    position: absolute; top: calc(100% + 10px); right: 0; min-width: 150px; padding: 6px;
+    border: 1px solid var(--line-2); border-radius: 12px; background: var(--ink-2);
+    box-shadow: 0 12px 32px #0008;
+}
+.language-menu[hidden] { display: none; }
+.language-menu button { display: block; width: 100%; padding: 9px 11px; border: 0; border-radius: 7px; background: transparent; color: var(--fg); text-align: left; font: 14px var(--f-body); cursor: pointer; }
+.language-menu button:hover, .language-menu button:focus-visible { background: var(--ink-3); outline: none; }
+
 @media (max-width:820px) {
     nav a:not(.btn) {
         display: none
     }
+}
+@media (max-width:520px) {
+    header .w { gap: 8px; }
+    .lg img { height: 30px; }
+    nav { gap: 8px; }
+    nav .btn { padding: 8px 11px; font-size: 12px; }
 }
 
 /* hero */
