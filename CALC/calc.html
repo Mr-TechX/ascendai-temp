@@ -15,16 +15,27 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet"
         href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..900&family=Onest:wght@400;500;600&family=Instrument+Serif:ital@1&display=swap">
+   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/flag-icons/7.6.0/css/flag-icons.min.css">
 </head>
 
 <body style="margin:0">
 
 
     <div class="w">
-        <div class="top"><img src="../img/bannerv2.png" alt="Ascend AI"></div>
-        <h1><span class="ln"><span>Hola como estas</span></span><span class="ln"><span><em class="s">Bienvenido al
-                        curso</em></span></span></h1>
-        <p class="lede">Descubre cuánto dinero pierdes cada mes por consultas o prospectos que no se convierten en
+        <div class="top"><img src="../img/bannerv2.png" alt="Ascend AI">
+            <div class="language-picker">
+                <button class="language-toggle" type="button" aria-label="Cambiar idioma" aria-expanded="false" aria-haspopup="true"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg><span class="language-current">ES</span></button>
+                <div class="language-menu" role="menu" hidden>
+                    <button type="button" role="menuitem" data-language="es"><span class="fi fi-mx"></span> Español</button>
+                    <button type="button" role="menuitem" data-language="en"><span class="fi fi-us"></span> English</button>
+                    <button type="button" role="menuitem" data-language="fr"><span class="fi fi-fr"></span> Français</button>
+                    <button type="button" role="menuitem" data-language="de"><span class="fi fi-de"></span> Deutsch</button>
+                    <button type="button" role="menuitem" data-language="zh"><span class="fi fi-cn"></span> 中文</button>
+                </div>
+            </div>
+        </div>
+        <h1><span class="ln"><span id="greeting">Hola, ¿cómo estás?</span></span><span class="ln"><span><em class="s" id="welcome">Bienvenido a la calculadora</em></span></span></h1>
+        <p class="lede" id="lede">Descubre cuánto dinero pierdes cada mes por consultas o prospectos que no se convierten en
             ventas.
             Tarda menos de un minuto.</p>
 
@@ -54,25 +65,25 @@
                             inputmode="numeric">
                     </div><input type="range" id="rd" aria-labelledby="l4">
                 </div>
-                <p class="note">Valores en la moneda que manejes (por ejemplo, USD). Los datos se calculan en tu
+                <p class="note" id="note">Valores en la moneda que manejes (por ejemplo, USD). Los datos se calculan en tu
                     dispositivo y
                     no se guardan.</p>
             </div>
 
             <div class="res" aria-live="polite">
-                <p class="lbl"><i></i>Tu Revenue Leak mensual</p>
+                <p class="lbl"><i></i><span id="leak-label">Tu Revenue Leak mensual</span></p>
                 <div class="big" id="m">$0</div>
                 <p id="msg"></p>
                 <div class="rows">
-                    <div class="row"><span>Al año</span><b id="y">$0</b></div>
-                    <div class="row"><span>Ventas extra al mes</span><b id="v">0</b></div>
-                    <div class="row"><span>Si recuperas solo la mitad, al mes</span><b id="h">$0</b></div>
+                    <div class="row"><span id="year-label">Al año</span><b id="y">$0</b></div>
+                    <div class="row"><span id="extra-label">Ventas extra al mes</span><b id="v">0</b></div>
+                    <div class="row"><span id="half-label">Si recuperas solo la mitad, al mes</span><b id="h">$0</b></div>
                 </div>
                 <div class="vs">
-                    <p class="vs-h">Ventas al mes: hoy vs. objetivo</p>
-                    <div class="bar"><span>Hoy</span><span class="t"><i id="b1"
+                    <p class="vs-h" id="vs-label">Ventas al mes: hoy vs. objetivo</p>
+                    <div class="bar"><span id="today-label">Hoy</span><span class="t"><i id="b1"
                                 style="background:#5D6A8C"></i></span><span class="v" id="s1">0</span></div>
-                    <div class="bar"><span>Objetivo</span><span class="t"><i id="b2"
+                    <div class="bar"><span id="goal-label">Objetivo</span><span class="t"><i id="b2"
                                 style="background:linear-gradient(90deg,#02D5F3,#1E41EF)"></i></span><span class="v"
                             id="s2">0</span>
                     </div>
@@ -80,7 +91,7 @@
                 <a class="btn" id="cta" href="#" target="_blank" rel="noopener">Quiero mi diagnóstico gratis →</a>
             </div>
         </div>
-        <p class="foot">Fórmula: Revenue Leak = prospectos al mes × (cierre objetivo − cierre actual) × valor por venta.
+        <p class="foot" id="formula">Fórmula: Revenue Leak = prospectos al mes × (cierre objetivo − cierre actual) × valor por venta.
             Es
             una estimación para orientar la conversación; el diagnóstico de Ascend AI la calcula con tus datos reales.
         </p>
